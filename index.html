@@ -1,475 +1,633 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Josiah Laryea Tetteh - Software Engineer</title>
-  <!-- Open Graph Meta Tags -->
-  <meta name="description" property="og:description"
-    content="Josiah Laryea Tetteh is a Software Engineer with expertise in building scalable web and fullstack applications." />
-  <meta name="keywords"
-    content="Josiah Laryea Tetteh, Software Engineer, Fullstack Developer, Web Development, Scalable Applications" />
-  <meta name="author" content="Josiah Laryea Tetteh" />
-  <meta property="og:title" content="Josiah Laryea Tetteh - Software Engineer" />
-  <meta property="og:image" content="https://github.com/Jositett.png" />
-  <meta property="og:url" content="https://jositett.github.io/" />
-  <meta property="og:type" content="website" />
+  <title>Josiah Laryea Tetteh (@Joedroid) — Senior Software Engineer &amp; Edge Systems Architect</title>
 
-  <!-- Favicon -->
-  <link rel="icon" href="images/joedroid-logo.svg" type="image/svg+xml" />
-  <!-- Fallback for older browsers -->
-  <link rel="alternate icon" href="images/joedroid-logo.svg" type="image/svg+xml" />
-  <link rel="shortcut icon" href="images/joedroid-logo.svg" type="image/svg+xml" />
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
-  <!-- Font Awesome CDN for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <!-- Devicon for technology icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <!-- Primary & Open Graph Meta Tags -->
+  <meta name="description"
+    content="Portfolio of Josiah Laryea Tetteh (@Joedroid) — Senior Software Engineer, Edge Systems Architect, IPMC Ghana Software Engineering Instructor, and Founder of KronTech Innovations. Building Cloudflare edge systems, 3D web worlds, offline-first PWAs, and developer tools." />
+  <meta name="keywords"
+    content="Josiah Laryea Tetteh, Joedroid, Jositett, KronTech Innovations, Senior Software Engineer, Cloudflare Workers, Hono, D1, R2, Durable Objects, Babylon.js, TypeScript, React, Python, IPMC Ghana" />
+  <meta name="author" content="Josiah Laryea Tetteh" />
+  <meta name="theme-color" content="#0A1F44" />
+
+  <meta property="og:title" content="Josiah Laryea Tetteh — Senior Software Engineer &amp; Edge Systems Architect" />
+  <meta property="og:description"
+    content="Founder of KronTech Innovations &amp; IPMC Ghana Instructor. Shipping production Cloudflare edge platforms, 3D multiplayer web worlds, offline-first systems, and developer tools." />
+  <meta property="og:image" content="https://jositett-portfolio.pages.dev/images/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://jositett-portfolio.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jositett-portfolio.pages.dev/images/og-card.png" />
+
+  <!-- Icons & PWA Manifest -->
+  <link rel="icon" href="images/favicon.svg?v=2.0.0" type="image/svg+xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon-180.png?v=2.0.0" />
+  <link rel="manifest" href="manifest.webmanifest?v=2.0.0" />
+
+  <!-- Typography: KronTech Brand Kit v2.0 (Poppins + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=2.0.0" />
+
+  <!-- Instant theme bootstrap (prevents light/dark flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jlt-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 </head>
 
 <body>
-  <div id="app-container">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <nav class="container nav-bar" aria-label="Primary navigation">
+      <a href="#hero" class="brand-lockup" aria-label="Josiah Laryea Tetteh — Home">
+        <svg class="kron-mark" viewBox="0 0 82 90" width="28" height="31" aria-hidden="true">
+          <rect x="0" y="0" width="22" height="90" rx="3" class="kron-bar" />
+          <polygon points="28,45 64,0 82,0 44,45" class="kron-accent" />
+          <polygon points="28,45 46,45 82,90 62,90" class="kron-bar" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Josiah L. Tetteh</span>
+          <span class="brand-sub">KRONTECH · @JOEDROID</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#architecture">Stack</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-switcher" class="icon-btn" type="button" aria-label="Switch color theme"
+          title="Toggle dark / light mode">
+          <svg id="theme-icon-sun" class="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" class="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Let&rsquo;s Talk</a>
+
+        <button id="mobile-menu-btn" class="hamburger" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
     <!-- Hero Section -->
     <section id="hero" class="hero">
-      <!-- SVG Background Elements -->
-      <div class="hero-shapes">
-        <!-- Graffiti elements -->
-        <div class="graffiti-line line-1"></div>
-        <div class="graffiti-line line-2"></div>
-        <div class="graffiti-line line-3"></div>
-        <div class="graffiti-line line-4"></div>
-        <div class="graffiti-line line-5"></div>
-        <svg class="shape shape-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <path fill="var(--primary-color)" fill-opacity="0.1" d="M40,-74.1C51.8,-66.7,61.3,-55.1,71.5,-42.2C81.7,-29.3,92.6,-15.1,92.9,-0.3C93.2,14.5,82.9,28.9,71.1,41.3C59.3,53.7,46,64,31.6,71.3C17.2,78.6,1.7,82.9,-13.5,80.5C-28.7,78.1,-43.6,69.1,-56.2,56.7C-68.9,44.4,-79.3,28.8,-83.3,10.9C-87.3,-7,-84.9,-27.2,-74.3,-40.8C-63.7,-54.4,-44.9,-61.4,-30.1,-67.5C-15.4,-73.6,-4.6,-78.8,7.1,-89.2C18.8,-99.6,37.6,-115.2,40,-74.1Z" transform="translate(100 100)" />
-        </svg>
-        <svg class="shape shape-2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <rect x="25" y="25" width="150" height="150" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-dasharray="5,5" />
-        </svg>
-        <div class="code-snippet">
-          <pre class="code-line"><span class="code-keyword">const</span> <span class="code-variable">developer</span> = {</pre>
-          <pre class="code-line">  <span class="code-property">name</span>: <span class="code-string">'Josiah Tetteh'</span>,</pre>
-          <pre class="code-line">  <span class="code-property">role</span>: <span class="code-string">'Software Engineer'</span>,</pre>
-          <pre class="code-line">  <span class="code-property">skills</span>: [<span class="code-string">'Web'</span>, <span class="code-string">'Mobile'</span>, <span class="code-string">'Databases'</span>]</pre>
-          <pre class="code-line">};</pre>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="profile-banner">
-          <h1>Josiah L. Tetteh</h1>
-          <p class="tagline">Software Engineering | Web | Mobile | Databases | Teaching</p>
-        </div>
-
-        <!-- Social Links -->
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/joedroid" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <i class="fab fa-linkedin"></i>
-          </a>
-          <a href="https://linktr.ee/joedroid" target="_blank" rel="noopener noreferrer" aria-label="Linktree">
-            <i class="fas fa-link"></i>
-          </a>
-          <a href="https://dev.to/joedroid" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-dev"></i>
-          </a>
-          <a href="https://github.com/Jositett" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2>About Me</h2>
-        <div class="profile-picture-container">
-          <picture>
-            <img
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              srcset="
-                images/jositett_mumikp_c_scale,w_200.png 200w,
-                images/jositett_mumikp_c_scale,w_311.png 311w,
-                images/jositett_mumikp_c_scale,w_393.png 393w,
-                images/jositett_mumikp_c_scale,w_466.png 466w,
-                images/jositett_mumikp_c_scale,w_525.png 525w,
-                images/jositett_mumikp_c_scale,w_579.png 579w,
-                images/jositett_mumikp_c_scale,w_628.png 628w,
-                images/jositett_mumikp_c_scale,w_673.png 673w,
-                images/jositett_mumikp_c_scale,w_714.png 714w,
-                images/jositett_mumikp_c_scale,w_758.png 758w,
-                images/jositett_mumikp_c_scale,w_798.png 798w,
-                images/jositett_mumikp_c_scale,w_837.png 837w,
-                images/jositett_mumikp_c_scale,w_873.png 873w,
-                images/jositett_mumikp_c_scale,w_909.png 909w,
-                images/jositett_mumikp_c_scale,w_943.png 943w,
-                images/jositett_mumikp_c_scale,w_977.png 977w,
-                images/jositett_mumikp_c_scale,w_1010.png 1010w,
-                images/jositett_mumikp_c_scale,w_1022.png 1022w,
-                images/jositett_mumikp_c_scale,w_1024.png 1024w"
-              src="images/jositett_mumikp_c_scale,w_1024.png"
-              alt="Josiah L. Tetteh - Software Engineer"
-              class="profile-image"
-              loading="lazy">
-          </picture>
-        </div>
-        <div class="about-content">
-          <p class="typing-text">Multi-disciplinary educator and developer with a focus on web, mobile, and software
-          engineering</p>
-          <blockquote>
-            <p>Empowering future software engineers with hands-on, real-world technology skills.</p>
-          </blockquote>
-          <p>My focus is on delivering practical, up-to-date training in software engineering and application development,
-          blending foundational programming with modern web, mobile, and automation technologies. Through project-based
-          learning and real-world examples, I help students and professionals build the confidence and capability to
-          solve real problems with code.</p>
-        </div>
-
-        <div class="current-focus">
-          <h3>Current Focus</h3>
-          <ul>
-            <li>Mentoring and teaching aspiring software engineers via interactive, project-driven courses</li>
-            <li>Modern software development using Java, Python, C++, C#, VB.NET, PHP, HTML5, CSS, JavaScript, TypeScript
-            </li>
-            <li>Building robust applications for web, desktop, and mobile platforms</li>
-            <li>Integrating databases (SQL Server, MySQL) and cloud concepts</li>
-            <li>Mobile and game development with Android, Xamarin, Kotlin, Swift</li>
-            <li>Strong emphasis on core programming, system analysis/design, and practical problem solving</li>
-          </ul>
-        </div>
-
-        <!-- What I Teach Section -->
-        <div class="teaching-section">
-          <h2>What I Teach</h2>
-          <p>I guide learners from the very basics of programming to advanced, industry-ready software and application
-            development. My teaching approach is hands-on and project-based, helping students master both theory and
-            practical skills needed for modern tech careers.</p>
-
-          <div class="skills-badges">
-            <span class="badge">System Analysis</span>
-            <span class="badge">Programming Methods</span>
-            <span class="badge">Core Java</span>
-            <span class="badge">Advanced Java</span>
-            <span class="badge">Python</span>
-            <span class="badge">Advanced Python</span>
-            <span class="badge">C++</span>
-            <span class="badge">C#.NET</span>
-            <span class="badge">VB.NET</span>
-            <span class="badge">PHP</span>
-            <span class="badge">HTML5</span>
-            <span class="badge">CSS3</span>
-            <span class="badge">JavaScript</span>
-            <span class="badge">TypeScript</span>
-            <span class="badge">SQL Server</span>
-            <span class="badge">MySQL</span>
-            <span class="badge">Kotlin</span>
-            <span class="badge">Swift</span>
-            <span class="badge">Android</span>
-            <span class="badge">Xamarin</span>
-            <span class="badge">Rapid Application Dev</span>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Senior Software Engineer &amp; IT Consultant · Ghana</span>
           </div>
 
-          <div class="teaching-specialization">
-            <h3>I specialize in:</h3>
-            <ul>
-              <li>Introducing beginners to software engineering fundamentals</li>
-              <li>Building web, desktop, and mobile applications with real-world tools and languages</li>
-              <li>Rapid prototyping and full-stack development</li>
-              <li>Bridging the gap between theory and practice, so learners can confidently tackle real industry
-                challenges</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+          <h1 class="hero-title">
+            Building <span class="text-accent">Edge-Native</span> Platforms, 3D Web Worlds &amp; Production Tools.
+          </h1>
 
-    <!-- Technical Toolkit Section -->
-    <section id="toolkit" class="section section-dark">
-      <div class="container">
-        <h2>Technical Toolkit</h2>
+          <p class="hero-subtitle">
+            I&rsquo;m <strong>Josiah Laryea Tetteh</strong> (<span class="mono">@Joedroid</span>) — Founder of
+            <strong>KronTech Innovations</strong> and Software Engineering Instructor at <strong>IPMC Ghana</strong>. I
+            architect, ship, and scale full-stack Cloudflare edge systems, real-time 3D web experiences, offline-first
+            PWAs, and desktop automation suites.
+          </p>
 
-        <div class="core-specializations">
-          <h3>Core Specializations</h3>
-          <div class="specialization-badges">
-            <span class="specialization-badge">Web Applications</span>
-            <span class="specialization-badge">Desktop Software</span>
-            <span class="specialization-badge">Automation & Scripting</span>
-            <span class="specialization-badge">Productivity Tools</span>
-          </div>
-        </div>
-
-        <div class="technology-stack">
-          <h3>Technology Stack</h3>
-          <div class="tech-icons">
-            <i class="devicon-java-plain" title="Java"></i>
-            <i class="devicon-python-plain" title="Python"></i>
-            <i class="devicon-cplusplus-plain" title="C++"></i>
-            <i class="devicon-csharp-plain" title="C#"></i>
-            <i class="devicon-php-plain" title="PHP"></i>
-            <i class="devicon-typescript-plain" title="TypeScript"></i>
-            <i class="devicon-javascript-plain" title="JavaScript"></i>
-            <i class="devicon-html5-plain" title="HTML5"></i>
-            <i class="devicon-css3-plain" title="CSS3"></i>
-            <i class="devicon-swift-plain" title="Swift"></i>
-            <i class="devicon-kotlin-plain" title="Kotlin"></i>
-            <i class="devicon-android-plain" title="Android"></i>
-            <i class="devicon-mysql-plain" title="MySQL"></i>
-            <i class="devicon-microsoftsqlserver-plain" title="SQL Server"></i>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Domain Expertise Section -->
-    <section id="expertise" class="section">
-      <div class="container">
-        <h2>Domain Expertise</h2>
-
-        <div class="expertise-category">
-          <h3>💻 Software & Web Development</h3>
-          <div class="expertise-badges">
-            <span class="expertise-badge">Java</span>
-            <span class="expertise-badge">Java Swing</span>
-            <span class="expertise-badge">C++</span>
-            <span class="expertise-badge">C#</span>
-            <span class="expertise-badge">VB.net</span>
-            <span class="expertise-badge">TypeScript</span>
-            <span class="expertise-badge">JavaScript</span>
-            <span class="expertise-badge">PHP</span>
-            <span class="expertise-badge">HTML5</span>
-            <span class="expertise-badge">CSS3</span>
-            <span class="expertise-badge">Swift</span>
-            <span class="expertise-badge">Kotlin</span>
-            <span class="expertise-badge">Xamarin</span>
-            <span class="expertise-badge">Android</span>
-          </div>
-          <p class="expertise-description">Websites • GUI Apps • Mobile & Game Apps • Rapid Application Development</p>
-        </div>
-
-        <div class="expertise-category">
-          <h3>⚙️ Automation & Data Tools</h3>
-          <div class="expertise-badges">
-            <span class="expertise-badge">Python</span>
-            <span class="expertise-badge">Streamlit</span>
-            <span class="expertise-badge">MySQL</span>
-            <span class="expertise-badge">MS SQL Server</span>
-          </div>
-          <p class="expertise-description">Data Extraction • Scripting • Databases • Interactive Dashboards</p>
-        </div>
-
-        <div class="expertise-category">
-          <h3>🚀 Learning & Experimentation</h3>
-          <div class="expertise-badges">
-            <span class="expertise-badge">Demo Projects</span>
-            <span class="expertise-badge">Open Source</span>
-          </div>
-          <p class="expertise-description">Trying New Tech • Sharing Knowledge • Exploring Open Source</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section id="projects" class="section section-dark">
-      <div class="container">
-        <h2>Featured Projects</h2>
-
-        <!-- Project 1 -->
-        <div class="project-card">
-          <div class="project-header">
-            <h3>🏢 StudentManagementGUI</h3>
-            <div class="project-badges">
-              <span class="project-badge">Java</span>
-              <span class="project-badge">Java Swing</span>
-            </div>
-          </div>
-          <p>A Java Swing application for managing student records. Features a user-friendly interface for CRUD
-            operations, search, and record management.</p>
-          <p><strong>My Role:</strong> Sole developer; designed and implemented the full Java desktop GUI.</p>
-          <a href="https://github.com/Jositett/StudentManagementGUI" class="project-link" target="_blank"
-            rel="noopener noreferrer">
-            <i class="fab fa-github"></i> View on GitHub
-          </a>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card">
-          <div class="project-header">
-            <h3>📝 mcq_system</h3>
-            <div class="project-badges">
-              <span class="project-badge">Python</span>
-            </div>
-          </div>
-          <p>A Python-based command-line MCQ (Multiple Choice Question) system for quizzes and tests.</p>
-          <p><strong>My Role:</strong> Developed the core logic, CLI, and question/answer management.</p>
-          <a href="https://github.com/Jositett/mcq_system" class="project-link" target="_blank"
-            rel="noopener noreferrer">
-            <i class="fab fa-github"></i> View on GitHub
-          </a>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card">
-          <div class="project-header">
-            <h3>🌳 WoodenCatalogue</h3>
-            <div class="project-badges">
-              <span class="project-badge">TypeScript</span>
-            </div>
-          </div>
-          <p>A TypeScript project to catalogue wooden products, likely with a frontend interface for browsing and
-            management.</p>
-          <p><strong>My Role:</strong> Developed TypeScript components and basic UI.</p>
-          <a href="https://github.com/Jositett/WoodenCatalogue" class="project-link" target="_blank"
-            rel="noopener noreferrer">
-            <i class="fab fa-github"></i> View on GitHub
-          </a>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="project-card">
-          <div class="project-header">
-            <h3>💾 DataPriceExtractor</h3>
-            <div class="project-badges">
-              <span class="project-badge">HTML5</span>
-              <span class="project-badge">JavaScript</span>
-            </div>
-          </div>
-          <p>A web tool that extracts data and prices from a Geonettech bundle page.</p>
-          <p><strong>My Role:</strong> Built the HTML UI and implemented extraction logic.</p>
-          <a href="https://github.com/Jositett/DataPriceExtractor" class="project-link" target="_blank"
-            rel="noopener noreferrer">
-            <i class="fab fa-github"></i> View on GitHub
-          </a>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="project-card">
-          <div class="project-header">
-            <h3>❓ streamlit_mcq</h3>
-            <div class="project-badges">
-              <span class="project-badge">Python</span>
-              <span class="project-badge">Streamlit</span>
-            </div>
-          </div>
-          <p>A Streamlit-based MCQ quiz app for interactive assessments in the browser.</p>
-          <p><strong>My Role:</strong> Developed Streamlit interface and quiz logic.</p>
-          <a href="https://github.com/Jositett/streamlit_mcq" class="project-link" target="_blank"
-            rel="noopener noreferrer">
-            <i class="fab fa-github"></i> View on GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <header>
-      <nav class="container">
-        <a href="#hero" class="logo" aria-label="Home">
-          <img src="images/joedroid-logo.svg" alt="Josiah Tetteh Logo" width="40" height="40" />
-        </a>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#toolkit">Skills</a></li>
-          <li><a href="#expertise">Expertise</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button id="theme-switcher" aria-label="Toggle theme">
-          <i class="fas fa-sun"></i>
-          <i class="fas fa-moon"></i>
-        </button>
-        <button class="hamburger" aria-label="Open navigation menu">
-          <span class="hamburger-line">Menu</span>
-          <span class="hamburger-line">Menu</span>
-          <span class="hamburger-line">Menu</span>
-        </button>
-      </nav>
-    </header>
-  </div>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section">
-    <div class="container">
-      <h2>Get In Touch</h2>
-      <p class="contact-intro">Have a project in mind or want to connect? Send me a message and I'll get back to you as
-        soon as possible.</p>
-
-      <form id="contact-form" action="https://formspree.io/f/xanbebky" method="post">
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="email">Your Email</label>
-          <input type="email" id="email" name="email" required>
-        </div>
-
-        <div class="form-group">
-          <label for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" required>
-        </div>
-
-        <div class="form-group">
-          <label for="message">Your Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
-        </div>
-
-        <div class="form-submit">
-          <button type="submit" class="btn btn-primary">Send Message</button>
-        </div>
-
-        <div id="form-status" class="form-status"></div>
-      </form>
-    </div>
-  </section>
-
-  <!-- Footer Section -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3>Connect With Me</h3>
-          <div class="footer-social">
-            <a href="https://github.com/Jositett" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <i class="fab fa-github"></i>
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              Explore Flagship Systems
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </a>
-            <a href="https://dev.to/joedroid" target="_blank" rel="noopener noreferrer" aria-label="DEV Community">
-              <i class="fab fa-dev"></i>
+            <a href="#contact" class="btn btn-secondary">Start a Project</a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/Jositett" target="_blank" rel="noopener noreferrer" class="social-chip">
+              GitHub
             </a>
             <a href="https://www.linkedin.com/in/joedroid" target="_blank" rel="noopener noreferrer"
-              aria-label="LinkedIn">
-              <i class="fab fa-linkedin"></i>
+              class="social-chip">
+              LinkedIn
             </a>
-            <a href="https://linktr.ee/joedroid" target="_blank" rel="noopener noreferrer" aria-label="Linktree">
-              <i class="fas fa-link"></i>
+            <a href="https://dev.to/joedroid" target="_blank" rel="noopener noreferrer" class="social-chip">
+              DEV.to
+            </a>
+            <a href="https://linktr.ee/joedroid" target="_blank" rel="noopener noreferrer" class="social-chip">
+              Linktree
             </a>
           </div>
         </div>
-        <div class="footer-section">
-          <h3>Quick Links</h3>
-          <ul class="footer-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#toolkit">Technical Toolkit</a></li>
-            <li><a href="#expertise">Expertise</a></li>
-            <li><a href="#projects">Projects</a></li>
-          </ul>
-        </div>
-        <div class="footer-section">
-          <h3>Contact</h3>
-          <p>Email: jositett@gmail.com</p>
-          <p>Location: Accra, Ghana</p>
+
+        <!-- Interactive Engineering Console Card -->
+        <div class="hero-console" aria-label="Interactive developer specification">
+          <div class="console-header">
+            <div class="console-dots" aria-hidden="true">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-amber"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="console-tabs" role="tablist" aria-label="Developer files">
+              <button type="button" class="console-tab active" role="tab" aria-selected="true"
+                data-tab="profile">profile.ts</button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false"
+                data-tab="stack">edge-stack.json</button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false"
+                data-tab="shipped">shipped.log</button>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <pre id="console-code" class="mono console-pre" aria-live="polite"></pre>
+          </div>
+
+          <div class="console-footer">
+            <span class="mono console-status"><span class="status-dot"></span> BUILD · SHIP · SCALE</span>
+            <span class="mono console-ver">v2.0.0</span>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© <span id="current-year">2025</span> Josiah L. Tetteh. All rights reserved.</p>
-        <p>Built with ❤️ and modern web technologies</p>
+
+      <!-- Impact Metrics Strip -->
+      <div class="container">
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <span class="metric-value mono">6+</span>
+            <span class="metric-label">Live Production Systems</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value mono">30</span>
+            <span class="metric-label">Authored 3D Story Chapters</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value mono">Edge-First</span>
+            <span class="metric-label">Workers · D1 · R2 · Durable Objects</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value mono">IPMC Ghana</span>
+            <span class="metric-label">Software Engineering Instructor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">PRODUCTION PORTFOLIO</span>
+          <h2>Flagship Systems &amp; Shipped Products</h2>
+          <p class="section-lead">
+            Real-world platforms, 3D multiplayer web games, encrypted PWAs, and desktop automation suites engineered
+            end-to-end — click any system to inspect its architecture and engineering highlights.
+          </p>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Systems</button>
+          <button type="button" class="filter-btn" data-filter="edge" role="tab" aria-selected="false">Edge &amp; Full-Stack</button>
+          <button type="button" class="filter-btn" data-filter="3d" role="tab" aria-selected="false">3D &amp; Web Games</button>
+          <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Dev &amp; Desktop Tools</button>
+        </div>
+
+        <!-- Projects Grid (Hydrated from js/index.js) -->
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <!-- Earlier Open-Source & Classroom Foundations -->
+        <div class="archive-strip">
+          <div class="archive-header">
+            <h3>Earlier Open-Source &amp; Classroom Foundations</h3>
+            <p>Foundational teaching demos and utilities published on GitHub.</p>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/Jositett/StudentManagementGUI" target="_blank" rel="noopener noreferrer"
+              class="archive-pill">
+              <span>StudentManagementGUI</span>
+              <span class="mono">Java Swing</span>
+            </a>
+            <a href="https://github.com/Jositett/streamlit_mcq" target="_blank" rel="noopener noreferrer"
+              class="archive-pill">
+              <span>streamlit_mcq</span>
+              <span class="mono">Python · Streamlit</span>
+            </a>
+            <a href="https://github.com/Jositett/WoodenCatalogue" target="_blank" rel="noopener noreferrer"
+              class="archive-pill">
+              <span>WoodenCatalogue</span>
+              <span class="mono">TypeScript</span>
+            </a>
+            <a href="https://github.com/Jositett/DataPriceExtractor" target="_blank" rel="noopener noreferrer"
+              class="archive-pill">
+              <span>DataPriceExtractor</span>
+              <span class="mono">HTML5 · JS</span>
+            </a>
+            <a href="https://github.com/Jositett/mcq_system" target="_blank" rel="noopener noreferrer"
+              class="archive-pill">
+              <span>mcq_system</span>
+              <span class="mono">Python CLI</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Stack & Architecture Section -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">TECHNICAL ARCHITECTURE</span>
+          <h2>Engineering Stack &amp; Capabilities</h2>
+          <p class="section-lead">
+            Built for low-latency global delivery, mobile hardware budgets, offline reliability, and clean maintainability.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card">
+            <div class="stack-card-head">
+              <span class="stack-index mono">01</span>
+              <h3>Cloudflare Edge &amp; Full-Stack</h3>
+            </div>
+            <p>Zero-cold-start APIs, distributed SQLite databases, real-time room state, and object storage proxies.</p>
+            <div class="tag-list">
+              <span class="tech-tag">Cloudflare Workers</span>
+              <span class="tech-tag">Cloudflare Pages</span>
+              <span class="tech-tag">Hono</span>
+              <span class="tech-tag">D1 SQLite</span>
+              <span class="tech-tag">Durable Objects</span>
+              <span class="tech-tag">R2 Storage</span>
+              <span class="tech-tag">Workers KV</span>
+              <span class="tech-tag">Cron Triggers</span>
+            </div>
+          </article>
+
+          <article class="stack-card">
+            <div class="stack-card-head">
+              <span class="stack-index mono">02</span>
+              <h3>Frontend, 3D Web &amp; PWAs</h3>
+            </div>
+            <p>High-FPS WebGL worlds, offline-first Progressive Web Apps, custom editors, and WASM integrations.</p>
+            <div class="tag-list">
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">React 19</span>
+              <span class="tech-tag">Vite</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">Babylon.js 9</span>
+              <span class="tech-tag">Three.js</span>
+              <span class="tech-tag">TipTap / ProseMirror</span>
+              <span class="tech-tag">Rust / WASM</span>
+            </div>
+          </article>
+
+          <article class="stack-card">
+            <div class="stack-card-head">
+              <span class="stack-index mono">03</span>
+              <h3>Data, Security &amp; Sync</h3>
+            </div>
+            <p>Offline-first IndexedDB engines, transactional inventory &amp; billing, HMAC proofs, and zero-knowledge flows.</p>
+            <div class="tag-list">
+              <span class="tech-tag">IndexedDB Sync</span>
+              <span class="tech-tag">TanStack Query</span>
+              <span class="tech-tag">MS SQL Server</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">SQLite</span>
+              <span class="tech-tag">Web Crypto / HMAC</span>
+              <span class="tech-tag">Paystack / Stripe</span>
+              <span class="tech-tag">Service Workers</span>
+            </div>
+          </article>
+
+          <article class="stack-card">
+            <div class="stack-card-head">
+              <span class="stack-index mono">04</span>
+              <h3>Desktop, Mobile &amp; Core CS</h3>
+            </div>
+            <p>Windows automation suites, media/EPUB pipelines, multi-language foundations, and strict verification tooling.</p>
+            <div class="tag-list">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Tkinter / NiceGUI</span>
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">C# / .NET</span>
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">Kotlin / Android</span>
+              <span class="tech-tag">Swift</span>
+              <span class="tech-tag">Inno Setup</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Engineering Philosophy Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="portrait-col">
+            <div class="portrait-frame">
+              <picture>
+                <source srcset="images/jositett-portrait.webp?v=2.0.0" type="image/webp" />
+                <img src="images/jositett-portrait.jpg?v=2.0.0" alt="Portrait of Josiah Laryea Tetteh, Senior Software Engineer"
+                  width="640" height="960" loading="lazy" class="portrait-img" />
+              </picture>
+              <div class="portrait-caption">
+                <span class="mono">Josiah Laryea Tetteh</span>
+                <span>Kasoa · Greater Accra, Ghana</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-col">
+            <span class="section-eyebrow mono">ABOUT &amp; KRONTECH INNOVATIONS</span>
+            <h2>Engineering for Real-World Constraints</h2>
+            <p class="about-lead">
+              I design and build software that holds up under real production constraints — whether that&rsquo;s
+              running a 3D open-world multiplayer game smoothly on 4 GB mobile devices, keeping school administration
+              operational offline, or streaming gated audiobooks cleanly from the edge.
+            </p>
+            <p>
+              Through <strong>KronTech Innovations</strong> (formerly Joedroid IT Solutions), I partner with
+              organizations, publishers, schools, and founders to take complex ideas from initial architecture to
+              verified, zero-drama production launches.
+            </p>
+
+            <div class="principles-grid">
+              <div class="principle-item">
+                <h3>Edge-Native &amp; Cost-Smart</h3>
+                <p>Leveraging Cloudflare Workers, D1, R2, and Durable Objects to deliver global speed without heavy
+                  server overhead.</p>
+              </div>
+              <div class="principle-item">
+                <h3>Verified Before Ship</h3>
+                <p>Automated static audits, contract checks, cache-poisoning guards, and runtime smoke tests before
+                  every release.</p>
+              </div>
+              <div class="principle-item">
+                <h3>Performance-Budgeted UX</h3>
+                <p>Respecting real user hardware — GPU instancing, WCAG AA contrast, offline PWAs, and lean asset
+                  delivery.</p>
+              </div>
+              <div class="principle-item">
+                <h3>End-to-End Ownership</h3>
+                <p>From database schemas and payment webhooks to 3D scenes, editorial studios, and deployment pipelines.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaching & Mentorship Section -->
+    <section id="teaching" class="section section-alt">
+      <div class="container">
+        <div class="teaching-layout">
+          <div class="teaching-copy">
+            <span class="section-eyebrow mono">EDUCATION &amp; MENTORSHIP</span>
+            <h2>Software Engineering Instructor at IPMC Ghana</h2>
+            <p>
+              Alongside building production systems, I teach and mentor aspiring software engineers at
+              <strong>IPMC Ghana</strong> — guiding learners from computer science fundamentals and database design to
+              shipping real-world, production-ready applications.
+            </p>
+            <ul class="check-list">
+              <li>Project-driven instruction bridging core theory with modern industry workflows</li>
+              <li>Full-stack web, desktop, database, and mobile engineering curricula</li>
+              <li>Code reviews, security hardening, and real system handovers for student launchpads</li>
+              <li>System analysis, rapid application development, and practical problem solving</li>
+            </ul>
+          </div>
+
+          <div class="curriculum-card">
+            <h3>Core Teaching Curriculum</h3>
+            <div class="tag-list">
+              <span class="tech-tag">System Analysis &amp; Design</span>
+              <span class="tech-tag">Programming Methods</span>
+              <span class="tech-tag">Core &amp; Advanced Java</span>
+              <span class="tech-tag">Python &amp; Automation</span>
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">C# / .NET &amp; VB.NET</span>
+              <span class="tech-tag">TypeScript &amp; JavaScript</span>
+              <span class="tech-tag">HTML5 &amp; CSS3</span>
+              <span class="tech-tag">PHP</span>
+              <span class="tech-tag">SQL Server &amp; MySQL</span>
+              <span class="tech-tag">Android &amp; Kotlin</span>
+              <span class="tech-tag">Swift &amp; Cross-Platform</span>
+              <span class="tech-tag">Cloud &amp; Edge Deployment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consulting & Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono">WORK TOGETHER</span>
+          <h2>Start a Conversation</h2>
+          <p class="section-lead">
+            Need a senior engineer to architect an edge platform, build an interactive 3D web experience, audit an
+            existing system, or lead technical training? Let&rsquo;s build something solid.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="service-list">
+              <div class="service-item">
+                <h3>Full-Stack Edge Platforms</h3>
+                <p>Custom SaaS, school/business systems, editorial platforms, and offline-first PWAs on Cloudflare.</p>
+              </div>
+              <div class="service-item">
+                <h3>3D Web &amp; Interactive Apps</h3>
+                <p>Babylon.js &amp; Three.js web worlds, multiplayer rooms, and mobile-optimized WebGL experiences.</p>
+              </div>
+              <div class="service-item">
+                <h3>IT Consulting &amp; Training</h3>
+                <p>Architecture reviews, deployment modernization, desktop automation, and team engineering workshops.</p>
+              </div>
+            </div>
+
+            <div class="direct-contact-card">
+              <div class="direct-row">
+                <span class="direct-label mono">EMAIL</span>
+                <div class="direct-value-row">
+                  <a href="mailto:jositett@gmail.com" class="direct-link">jositett@gmail.com</a>
+                  <button type="button" id="copy-email-btn" class="btn-ghost-xs mono" aria-label="Copy email address">
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <div class="direct-row">
+                <span class="direct-label mono">LOCATION</span>
+                <span>Kasoa / Accra, Ghana (Remote Worldwide)</span>
+              </div>
+              <div class="direct-row">
+                <span class="direct-label mono">VENTURE</span>
+                <span>KronTech Innovations · BUILD · SHIP · SCALE</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form-card" action="https://formspree.io/f/xanbebky" method="post">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Jane Mensah" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="jane@company.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Project or Topic</label>
+              <input type="text" id="subject" name="subject" placeholder="Edge web platform / 3D app / Consulting" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell me about what you&rsquo;re building</label>
+              <textarea id="message" name="message" rows="5"
+                placeholder="Share your goals, timeline, or technical challenge..." required></textarea>
+            </div>
+
+            <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-full">
+              Send Message
+            </button>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-lockup">
+          <svg class="kron-mark" viewBox="0 0 82 90" width="24" height="26" aria-hidden="true">
+            <rect x="0" y="0" width="22" height="90" rx="3" class="kron-bar" />
+            <polygon points="28,45 64,0 82,0 44,45" class="kron-accent" />
+            <polygon points="28,45 46,45 82,90 62,90" class="kron-bar" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">Josiah Laryea Tetteh</span>
+            <span class="brand-sub">KRONTECH INNOVATIONS · BUILD · SHIP · SCALE</span>
+          </div>
+        </div>
+        <p class="footer-copy">
+          &copy; <span id="current-year">2026</span> Josiah Laryea Tetteh (@Joedroid). All rights reserved.
+        </p>
+      </div>
+
+      <div class="footer-nav">
+        <a href="#projects">Projects</a>
+        <a href="#architecture">Stack</a>
+        <a href="#about">About</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://github.com/Jositett" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/joedroid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://dev.to/joedroid" target="_blank" rel="noopener noreferrer">DEV.to</a>
+        <a href="https://linktr.ee/joedroid" target="_blank" rel="noopener noreferrer">Linktree</a>
       </div>
     </div>
   </footer>
 
-  <!-- JavaScript Files -->
-  <script src="js/index.js" defer></script>
+  <!-- Project Architecture Case-Study Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    aria-hidden="true" hidden>
+    <div class="modal-panel" role="document">
+      <div class="modal-head">
+        <div>
+          <span id="modal-category" class="section-eyebrow mono"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="modal-tagline" class="modal-tagline"></p>
+        <p id="modal-summary" class="modal-summary"></p>
+
+        <div class="modal-section">
+          <h4 class="mono">ENGINEERING HIGHLIGHTS</h4>
+          <ul id="modal-highlights" class="check-list"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="mono">ARCHITECTURE &amp; STACK</h4>
+          <div id="modal-stack" class="tag-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer" id="modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/index.js?v=2.0.0" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,25 @@
+{
+  "name": "Josiah Laryea Tetteh (@Joedroid) — Portfolio",
+  "short_name": "Josiah Tetteh",
+  "version": "2.0.0",
+  "description": "Senior Software Engineer, Edge Systems Architect, IPMC Ghana Instructor, and Founder of KronTech Innovations.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050E21",
+  "theme_color": "#0A1F44",
+  "icons": [
+    {
+      "src": "images/icon-192.png?v=2.0.0",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.png?v=2.0.0",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Josiah Laryea Tetteh — KronTech Innovations">
+  <rect width="128" height="128" rx="28" fill="#0A1F44"/>
+  <rect x="3" y="3" width="122" height="122" rx="25" fill="none" stroke="rgba(0,229,255,0.28)" stroke-width="2"/>
+  <g transform="translate(23, 19)">
+    <rect x="0" y="0" width="22" height="90" rx="3" fill="#FFFFFF"/>
+    <polygon points="28,45 64,0 82,0 44,45" fill="#00E5FF"/>
+    <polygon points="28,45 46,45 82,90 62,90" fill="#FFFFFF"/>
+  </g>
+</svg>
