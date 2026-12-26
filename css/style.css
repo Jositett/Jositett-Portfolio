@@ -39,6 +39,10 @@
 
   --code-bg: #040b1a;
   --grid-line: rgba(0, 229, 255, 0.05);
+  --scrollbar-track: #050e21;
+  --scrollbar-thumb: rgba(122, 146, 184, 0.35);
+  --scrollbar-thumb-hover: rgba(0, 229, 255, 0.65);
+  color-scheme: dark;
 }
 
 [data-theme="light"] {
@@ -76,6 +80,10 @@
 
   --code-bg: #07142b;
   --grid-line: rgba(10, 31, 68, 0.045);
+  --scrollbar-track: #e8eef7;
+  --scrollbar-thumb: rgba(91, 111, 143, 0.38);
+  --scrollbar-thumb-hover: rgba(0, 125, 148, 0.72);
+  color-scheme: light;
 }
 
 /* Base Reset */
@@ -92,13 +100,63 @@ html {
   scroll-padding-top: 84px;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-deep);
   color: var(--text-primary);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Slim Scrollbars (KronTech Dark & Light Theme Aware) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Prevent grid blowout on narrow viewports */
+.hero-copy,
+.hero-console,
+.project-card,
+.stack-card,
+.about-col,
+.portrait-col,
+.teaching-copy,
+.curriculum-card,
+.contact-info,
+.contact-form-card {
+  min-width: 0;
 }
 
 .mono {
@@ -1249,8 +1307,10 @@ button {
 .modal-panel {
   width: 100%;
   max-width: 680px;
-  max-height: 90vh;
-  overflow-y: auto;
+  max-height: min(88vh, 88dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--bg-elevated);
   border: 1px solid var(--accent-border);
   border-radius: 18px;
@@ -1258,20 +1318,26 @@ button {
 }
 
 .modal-head {
+  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.5rem 1.65rem 1rem;
+  padding: 1.35rem 1.65rem 1rem;
   border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
 }
 
 .modal-head h3 {
-  font-size: 1.35rem;
-  line-height: 1.25;
+  font-size: 1.3rem;
+  line-height: 1.28;
 }
 
 .modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 1.35rem 1.65rem;
   display: flex;
   flex-direction: column;
@@ -1297,8 +1363,10 @@ button {
 }
 
 .modal-footer {
-  padding: 1rem 1.65rem 1.5rem;
+  flex-shrink: 0;
+  padding: 1rem 1.65rem 1.25rem;
   border-top: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -1391,13 +1459,173 @@ button {
   }
 }
 
-@media (max-width: 520px) {
-  .metrics-strip {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 0;
   }
 
   .hero {
-    padding-top: 6.25rem;
+    padding: 6.25rem 0 3.5rem;
+  }
+
+  .hero-layout {
+    gap: 2rem;
+  }
+
+  .console-body {
+    padding: 1rem;
+    min-height: 230px;
+  }
+
+  .console-pre {
+    font-size: 0.76rem;
+    line-height: 1.58;
+  }
+
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.45rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  .icon-btn,
+  .hamburger {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 1.05rem;
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .metric-card {
+    padding: 0.95rem 1rem;
+  }
+
+  .metric-value {
+    font-size: 1.12rem;
+  }
+
+  .project-card,
+  .stack-card,
+  .curriculum-card,
+  .contact-form-card {
+    padding: 1.25rem;
+  }
+
+  .project-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .project-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .details-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .modal-backdrop {
+    padding: 0.65rem;
+    align-items: flex-end;
+  }
+
+  .modal-panel {
+    max-height: 90dvh;
+    border-radius: 16px;
+  }
+
+  .modal-head {
+    padding: 1.1rem 1.15rem 0.9rem;
+  }
+
+  .modal-head h3 {
+    font-size: 1.12rem;
+  }
+
+  .modal-body {
+    padding: 1.05rem 1.15rem;
+  }
+
+  .modal-footer {
+    padding: 0.9rem 1.15rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .modal-footer .btn {
+    flex: 1 1 auto;
+  }
+
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-name {
+    font-size: 0.88rem;
+  }
+
+  .brand-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .console-header {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .console-tab {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.48rem;
+  }
+
+  .console-pre {
+    font-size: 0.71rem;
+  }
+
+  .metrics-strip {
+    grid-template-columns: 1fr;
   }
 }
 
