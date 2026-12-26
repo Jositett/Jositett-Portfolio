@@ -1,19 +1,19 @@
 /* Portfolio Service Worker v2.0.0 — Cache-Poisoning Guarded */
 'use strict';
 
-const CACHE_VERSION = '2.0.0';
+const CACHE_VERSION = '2.0.1';
 const CACHE_NAME = 'jositett-portfolio-v' + CACHE_VERSION;
 
 const STATIC_ASSET_PREFIXES = ['/js/', '/css/', '/images/', '/assets/'];
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './css/style.css?v=2.0.0',
-  './js/index.js?v=2.0.0',
-  './manifest.webmanifest?v=2.0.0',
-  './images/favicon.svg?v=2.0.0',
-  './images/jositett-portrait.webp?v=2.0.0',
-  './images/jositett-portrait.jpg?v=2.0.0'
+  './css/style.css?v=2.0.1',
+  './js/index.js?v=2.0.1',
+  './manifest.webmanifest?v=2.0.1',
+  './images/favicon.svg?v=2.0.1',
+  './images/jositett-portrait.webp?v=2.0.1',
+  './images/jositett-portrait.jpg?v=2.0.1'
 ];
 
 function isStaticAssetPath(pathname) {
